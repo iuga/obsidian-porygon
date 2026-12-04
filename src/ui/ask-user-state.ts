@@ -14,7 +14,6 @@ export interface AskUserWizardState {
 	questions: AskUserQuestion[];
 	index: number;
 	drafts: AskUserDraft[];
-	status: "answering" | "done" | "dismissed";
 }
 
 export function createWizardState(questions: AskUserQuestion[]): AskUserWizardState {
@@ -28,7 +27,6 @@ export function createWizardState(questions: AskUserQuestion[]): AskUserWizardSt
 			customSelected: question.options.length === 0,
 			skipped: false,
 		})),
-		status: "answering",
 	};
 }
 
@@ -127,14 +125,6 @@ export function goNext(state: AskUserWizardState): void {
 	if (state.index < state.questions.length - 1) {
 		state.index += 1;
 	}
-}
-
-export function submit(state: AskUserWizardState): void {
-	state.status = "done";
-}
-
-export function dismiss(state: AskUserWizardState): void {
-	state.status = "dismissed";
 }
 
 export function isAnswered(question: AskUserQuestion, draft: AskUserDraft): boolean {

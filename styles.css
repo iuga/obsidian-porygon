@@ -625,14 +625,6 @@
 	min-height: 260px;
 }
 
-.porygon-settings-sync-warning {
-	margin: var(--size-4-3) 0;
-	padding: var(--size-4-3);
-	border-radius: var(--radius-s);
-	background: var(--background-secondary);
-	color: var(--text-muted);
-}
-
 .porygon-message-input:hover,
 .porygon-message-input:focus {
 	box-shadow: none;
@@ -946,43 +938,17 @@
 }
 
 .porygon-ask-option.porygon-ask-option:hover,
-.porygon-ask-option.porygon-ask-option.is-selected {
-	background: var(--background-modifier-hover);
-}
-
 .porygon-ask-option.porygon-ask-option:focus,
 .porygon-ask-option.porygon-ask-option:focus-visible {
-	box-shadow: inset 0 0 0 2px var(--interactive-accent);
+	background: var(--background-modifier-hover);
+	box-shadow: none;
 }
 
+/* Selected rows stay light: the hover tone, one step darker, instead of the
+   full accent color. */
 .porygon-ask-option.porygon-ask-option.is-selected {
-	background: var(--interactive-accent);
-	color: var(--text-on-accent);
-}
-
-.porygon-ask-option.porygon-ask-option.is-selected:focus,
-.porygon-ask-option.porygon-ask-option.is-selected:focus-visible {
-	box-shadow: inset 0 0 0 2px var(--text-on-accent);
-}
-
-.porygon-ask-option.is-selected .porygon-ask-option-index {
-	background: var(--background-primary);
+	background: var(--background-modifier-active-hover);
 	color: var(--text-normal);
-}
-
-.porygon-ask-option-index {
-	display: inline-flex;
-	width: 28px;
-	height: 28px;
-	flex: 0 0 auto;
-	align-items: center;
-	justify-content: center;
-	border-radius: var(--radius-s);
-	background: var(--background-secondary);
-	color: var(--text-muted);
-	font-family: var(--font-monospace);
-	font-size: var(--font-ui-smaller);
-	font-weight: var(--font-medium);
 }
 
 .porygon-ask-option-label {
@@ -991,54 +957,6 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	text-align: left;
-}
-
-.porygon-ask-input-row {
-	display: flex;
-	align-items: center;
-	gap: var(--size-4-2);
-	padding: var(--size-2-1) var(--size-2-2);
-	border-radius: var(--radius-m);
-}
-
-.porygon-ask-input-icon {
-	display: inline-flex;
-	width: 28px;
-	height: 28px;
-	flex: 0 0 auto;
-	align-items: center;
-	justify-content: center;
-	border-radius: var(--radius-s);
-	background: var(--background-secondary);
-	color: var(--text-muted);
-}
-
-.porygon-ask-input-icon .svg-icon {
-	width: 14px;
-	height: 14px;
-}
-
-.porygon-ask-input.porygon-ask-input {
-	flex: 1;
-	min-width: 0;
-	border: 0;
-	outline: none;
-	box-shadow: none;
-	background: transparent;
-	text-align: left;
-}
-
-.porygon-ask-input.porygon-ask-input:hover,
-.porygon-ask-input.porygon-ask-input:focus,
-.porygon-ask-input.porygon-ask-input:focus-visible {
-	border: 0;
-	outline: none;
-	box-shadow: none;
-	background: transparent;
-}
-
-.porygon-ask-input-row .porygon-send-button {
-	flex: 0 0 auto;
 }
 
 /* Ask-user wizard (multi-question) and the refreshed approval prompt. */
@@ -1110,7 +1028,9 @@
 	gap: var(--size-2-1);
 }
 
-.porygon-ask-progress-segment {
+/* Double the class so these beat Obsidian's `button:not(.clickable-icon)` base
+   and hover rules. */
+.porygon-ask-progress-segment.porygon-ask-progress-segment {
 	width: 18px;
 	height: 4px;
 	min-height: 0;
@@ -1122,19 +1042,19 @@
 	cursor: pointer;
 }
 
-.porygon-ask-progress-segment:hover {
+.porygon-ask-progress-segment.porygon-ask-progress-segment:hover {
 	background: var(--background-modifier-border-hover);
 }
 
-.porygon-ask-progress-segment.is-answered {
+.porygon-ask-progress-segment.porygon-ask-progress-segment.is-answered {
 	background: var(--text-faint);
 }
 
-.porygon-ask-progress-segment.is-skipped {
+.porygon-ask-progress-segment.porygon-ask-progress-segment.is-skipped {
 	opacity: 0.5;
 }
 
-.porygon-ask-progress-segment.is-active {
+.porygon-ask-progress-segment.porygon-ask-progress-segment.is-active {
 	background: var(--interactive-accent);
 }
 
@@ -1162,13 +1082,34 @@
 	background: transparent;
 }
 
+/* The custom-row indicator is a real <button>, unlike the span used by the
+   options. Double the class so Obsidian's `button:not(.clickable-icon)` base
+   rule cannot paint it like a disabled button. */
+.porygon-ask-custom-indicator.porygon-ask-custom-indicator {
+	width: 18px;
+	height: 18px;
+	min-height: 0;
+	flex: 0 0 auto;
+	padding: 0;
+	border: 2px solid var(--background-modifier-border-hover);
+	border-radius: 50%;
+	box-shadow: none;
+	background: transparent;
+}
+
+.porygon-ask-custom-indicator.porygon-ask-custom-indicator:not(.is-selected):hover {
+	border-color: var(--text-faint);
+	background: transparent;
+}
+
 .porygon-ask-option[role="checkbox"] .porygon-ask-option-indicator,
 .porygon-ask-custom-indicator[role="checkbox"] {
 	border-radius: var(--radius-s);
 }
 
 .porygon-ask-option.is-selected .porygon-ask-option-indicator,
-.porygon-ask-custom-indicator.is-selected {
+.porygon-ask-custom-indicator.is-selected,
+.porygon-ask-custom-indicator.porygon-ask-custom-indicator.is-selected {
 	border-color: var(--interactive-accent);
 	background: var(--interactive-accent);
 }
@@ -1209,11 +1150,6 @@
 	white-space: normal;
 }
 
-.porygon-ask-option.is-selected .porygon-ask-option-description {
-	color: var(--text-on-accent);
-	opacity: 0.85;
-}
-
 .porygon-ask-custom-row {
 	display: flex;
 	align-items: flex-start;
@@ -1222,8 +1158,13 @@
 	border-radius: var(--radius-m);
 }
 
+.porygon-ask-custom-row:hover,
 .porygon-ask-custom-row:focus-within {
 	background: var(--background-modifier-hover);
+}
+
+.porygon-ask-custom-row.is-selected {
+	background: var(--background-modifier-active-hover);
 }
 
 .porygon-ask-free-text {
@@ -1243,10 +1184,12 @@
 	cursor: pointer;
 }
 
-.porygon-ask-custom-indicator:focus,
-.porygon-ask-custom-indicator:focus-visible {
-	outline: 2px solid var(--interactive-accent);
-	outline-offset: 2px;
+.porygon-ask-custom-indicator.porygon-ask-custom-indicator:not(.is-selected):focus,
+.porygon-ask-custom-indicator.porygon-ask-custom-indicator:not(.is-selected):focus-visible,
+.porygon-ask-custom-indicator.porygon-ask-custom-indicator:not(.is-selected):active {
+	outline: none;
+	box-shadow: none;
+	background: transparent;
 }
 
 .porygon-ask-custom-input.porygon-ask-custom-input {
@@ -1303,7 +1246,7 @@
 	margin-left: auto;
 }
 
-.porygon-ask-footer-button {
+.porygon-ask-footer-button.porygon-ask-footer-button {
 	display: inline-flex;
 	min-height: 30px;
 	align-items: center;
@@ -1329,25 +1272,24 @@
 	height: 16px;
 }
 
-.porygon-ask-footer-button:hover {
+.porygon-ask-footer-button.porygon-ask-footer-button:hover {
 	background: var(--background-modifier-hover);
 	color: var(--text-normal);
 }
 
-.porygon-ask-footer-button.mod-cta {
+.porygon-ask-footer-button.porygon-ask-footer-button.mod-cta {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
 
-.porygon-ask-footer-button.mod-cta:hover {
+.porygon-ask-footer-button.porygon-ask-footer-button.mod-cta:hover {
 	background: var(--interactive-accent-hover);
 	color: var(--text-on-accent);
 }
 
-.porygon-ask-footer-button:disabled {
+.porygon-ask-footer-button.porygon-ask-footer-button:disabled {
 	opacity: 0.5;
 }
-
 
 .porygon-welcome,
 .porygon-settings {
@@ -1596,13 +1538,6 @@
 	border-radius: var(--radius-s);
 	background: var(--background-primary);
 	color: var(--text-normal);
-}
-
-.porygon-confirm-actions {
-	display: flex;
-	justify-content: flex-end;
-	gap: var(--size-2-2);
-	margin-top: var(--size-4-4);
 }
 
 .porygon-primary-button {

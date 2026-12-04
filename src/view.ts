@@ -11,7 +11,7 @@ import { renderWhatsNewCard } from "./whats-new/card";
 import { WHATS_NEW_FEATURES, type WhatsNewFeature } from "./whats-new/features";
 import { dismiss as dismissWhatsNew, pickFeature, readDismissed } from "./whats-new/session";
 import { getActiveProvider } from "./providers";
-import { buildAskUserWizard } from "./ui/ask-user-wizard";
+import { buildAskUserWizard } from "./ui/ask-user-panel";
 import { PopoverHost } from "./ui/popover";
 import { ensureFolderExists } from "./utils/vault";
 
