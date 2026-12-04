@@ -26,4 +26,8 @@ export const WHATS_NEW_FEATURES: readonly WhatsNewFeature[] = [
 		id: "mermaid-diagrams",
 		text: "Turn a note into a diagram. Ask for a flowchart, sequence diagram, or mind map and get it rendered right in the chat, ready to reuse. (Enable it in Settings → Porygon → Experimental.)",
 	},
+	{
+		id: "batched-questions",
+		text: "Answer everything Porygon needs in one guided flow. It can ask up to eight related questions together — pick an option, select several, or type your own — instead of interrupting you again and again.",
+	},
 ];
